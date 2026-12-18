@@ -68,9 +68,12 @@ flowchart TB
 ## ⚙️ Key Implementations
 
 ### 1. Domain Forest & Organizational Structure
-* Promoted a standalone Windows Server to a new AD forest (`lab.local`), with DNS and the NetBIOS domain auto-configured during promotion.
-* Deliberately created a dedicated **Organizational Unit** (`Lab Users`) rather than placing accounts in the default Users container — GPOs can only link to OUs, so this was a structural decision for future policy scoping, not a cosmetic one.
+* Built an Active Directory domain from scratch. I promoted a standalone Windows Server into a brand-new domain forest (`lab local`), with DNS and the domain's internal naming system set up automatically as part of that process, the same foundational step every corporate network with Windows infrastructure is built on.
+* Organized user accounts the right way from day one, not just the easy way. Instead of dropping accounts into the default "Users" folder, I created a dedicated **Organizational Unit** (`Lab Users`) specifically to hold them. This wasn't just for tidiness, Group Policies can only be applied to Organizational Units, not to the default container, so this decision was what made it possible to apply security policies later at all.
 * Added a domain user and escalated it to `Domain Admins` for admin-equivalent lab work, separate from the built-in Administrator account.
+
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/44426e3e26d7d6ac356ab2322317bbedc820645a/active-directory-domain-gpo/active-directory-domain-gpo/screenshots/domain-forest.png" width="700"><br>
 
 ### 2. DNS Configuration
 * Configured DNS zone replication scope, determining how DNS records propagate across domain controllers:
@@ -93,6 +96,11 @@ flowchart TB
 * Validated end-to-end: connected a Kali Linux client to the same network, confirmed it received a lease in the configured range, and cross-checked that exact lease appeared in the DHCP console's **Address Leases** view:
 
 ![DHCP scope and confirmed client lease](https://github.com/engcortezangel/homelab-infra-portfolio/blob/40a2a92855a2eef3f4b540bb77d8d408dab1fc10/active-directory-domain-gpo/active-directory-domain-gpo/screenshots/04-dhcp-scope-and-leases.png)
+
+
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/62c39d29e3c7315d63ba31975e401b1a09585e8c/active-directory-domain-gpo/active-directory-domain-gpo/screenshots/kali-dhcp-client.png" width="700"><br>
+
 
 ### 4. Group Policy — Configured and Behaviorally Verified
 * Built a GPO enforcing a 60-second screen lock with password protection, linked to the `Lab Users` OU.
