@@ -135,7 +135,7 @@ flowchart TB
   <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/1efcc526ba0da459dbdf1dc85701743307456614/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/spike.png" width="700"><br>
 
 <p align="center">
-  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/1efcc526ba0da459dbdf1dc85701743307456614/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/spike.png" width="700"><br>
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/a0d91352a226226d9ec861f964c3e932d268833b/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/recovery.png" width="700"><br>
 
 
 
