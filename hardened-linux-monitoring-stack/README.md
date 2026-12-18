@@ -130,13 +130,28 @@ flowchart TB
 
 **This is the single piece of evidence I'm proudest of in this lab** — it's not a screenshot of a dashboard that happens to be green, it's a graph showing the exact spike I caused, against the exact threshold line that triggered the alert:
 
-![CPU alert graph — spike and recovery](https://github.com/engcortezangel/homelab-infra-portfolio/blob/b6f1c62ad52f5b7b005865377a97c5ae509fe05e/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/06-cpu-alert-graph.png)
+
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/1efcc526ba0da459dbdf1dc85701743307456614/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/spike.png" width="700"><br>
+
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/1efcc526ba0da459dbdf1dc85701743307456614/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/spike.png" width="700"><br>
+
+
 
 ### Scenario: AD Service Outage (Netlogon)
 1. **Detection:** Deliberately stopped the Netlogon service on the monitored domain controller (`Stop-Service -Name Netlogon`).
 2. **Alert Confirmation:** Custom trigger `Netlogon service is not running on {HOST.NAME}` fired at **High** severity within one polling cycle.
 3. **Recovery Verification:** Restarted the service, confirmed the problem cleared automatically — validating that service-level checks catch failures generic host-up monitoring would miss entirely.
 
+__Stopped Service__
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/15d3be7647834db39167e5b6fe1417e9893e4827/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/AD-Alert.png" width="700"><br>
+
+__Running Service__
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/15d3be7647834db39167e5b6fe1417e9893e4827/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/AD-Resolved.png" width="700"><br>
+    
 ---
 
 ## 📂 Repository Structure
@@ -157,8 +172,7 @@ flowchart TB
     ├── 03-mariadb-hardening.png
     ├── 04-zabbix-install-wizard.png
     ├── 05-zabbix-trigger-config.png
-    ├── 06-cpu-alert-graph.png
-    └── 07-lynis-baseline.png
+    └── 06-lynis-baseline.png
 ```
 
 ---
