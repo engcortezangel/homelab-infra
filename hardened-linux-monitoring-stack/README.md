@@ -67,9 +67,11 @@ flowchart TB
 ## ⚙️ Key Implementations
 
 ### 1. SSH Hardening (Key-Only Authentication)
-* Generated an Ed25519 key pair on the client, deployed the public key to `~/.ssh/authorized_keys` with correct `700`/`600` permissions.
-* Disabled password authentication via a dedicated override file (`/etc/ssh/sshd_config.d/00-hardening.conf`), validated syntax with `sshd -t` before applying.
+* Generated an Ed25519 key  pair on the client (a modern, secure alternative to the typical username/password login), deployed the public key to `~/.ssh/authorized_keys` with correct `700`/`600` permissions.
+* Disabled password authentication via a dedicated config file (`/etc/ssh/sshd_config.d/00-hardening.conf`), validated syntax with `sshd -t` before applying.
 * Verified the negative case, not just the positive one: forced a password-only connection attempt (`-o PubkeyAuthentication=no`) and confirmed `Permission denied (publickey)` with no password prompt ever shown.
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/7cb51c762e292c69ab90286b761059da00d32370/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/public-key-auth.png" width="700"><br>
 
 **Proof the exposure is limited to my own machine:**
 ![SSH loopback-only port forward](https://github.com/engcortezangel/homelab-infra-portfolio/blob/b6f1c62ad52f5b7b005865377a97c5ae509fe05e/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/01-ssh-loopback-portforward.png)
@@ -80,8 +82,13 @@ flowchart TB
 ### 2. Live Storage Expansion (Zero Downtime)
 * Identified the default Ubuntu installer only allocates 50% of the physical disk to the LVM logical volume.
 * Extended the volume and resized the filesystem in a single operation: `lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv`, no reboot, no service interruption.
-* Confirmed before/after with `df -h` — root filesystem grew from ~12GB to ~23GB.
-
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/7cb51c762e292c69ab90286b761059da00d32370/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/storage-expansion.png" width="700"><br>
+      
+* Confirmed before/after with `df -h` — root filesystem grew from 12GB to 23GB.
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/7cb51c762e292c69ab90286b761059da00d32370/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/storage-usage.png" width="700"><br>
+      
 ### 3. Database Hardening
 * Ran MariaDB's official hardening script before letting Zabbix touch it: removed anonymous accounts, disallowed remote root login, deleted the default test database.
 
@@ -104,6 +111,12 @@ flowchart TB
 ![Lynis baseline audit](https://github.com/engcortezangel/homelab-infra-portfolio/blob/b6f1c62ad52f5b7b005865377a97c5ae509fe05e/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/07-lynis-baseline.png)
 
 * Closed real findings: installed `rkhunter` (rootkit detection) with an updated signature baseline, deployed `auditd` with a file-integrity watch rule on `/etc/passwd`, and added an SSH pre-login warning banner.
+
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/cc5855a4f346cf71924657a94b565817282ffd4f/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/rkhunter-rootkit-detection.png" width="700"><br>
+
+<p align="center">
+  <img src="https://github.com/engcortezangel/homelab-infra-portfolio/blob/cc5855a4f346cf71924657a94b565817282ffd4f/hardened-linux-monitoring-stack/hardened-linux-monitoring-stack/screenshots/login-banner.png" width="700"><br>
 
 ---
 
