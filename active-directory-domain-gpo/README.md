@@ -135,13 +135,7 @@ flowchart TB
 ## 📂 Repository Structure
 ```text
 ├── README.md
-├── configs/
-│   └── gpo-backup/                    ← real exported GPO, inspectable by technical reviewers
-├── docs/
-│   ├── ad-domain-info.txt
-│   ├── dhcp-scope-config.txt
-│   └── dns-zone-config.txt
-└── screenshots/
+├── screenshots/
     ├── 01-dns-forward-zone-wizard.png
     ├── 02-dns-reverse-lookup-zone.png
     ├── 03-dhcp-scope-options-wizard.png
@@ -149,13 +143,14 @@ flowchart TB
     ├── 05-dhcp-postinstall-config.png
     ├── 06-gpo-backup-export.png
     ├── 07-gpo-list-confirmed.png
-    └── 08-domain-password-policy.png
+    ├── 08-domain-password-policy.png
+    ├── domain-forest.png
+    └── kali-dhcp-client.png
 ```
 
 ---
 
-## 📈 Lessons Learned & Next Steps
-* **Takeaway:** A policy "showing as applied" in `gpresult` is necessary but not sufficient — the real test is observing the behavior it's supposed to enforce.
-* **Takeaway:** Stale or mismatched service authorizations (like a DHCP server registered under the wrong hostname) are exactly the kind of quiet misconfiguration a security or AD audit would flag — catching it during a rebuild was more valuable than if everything had worked on the first try.
-* **Takeaway:** Knowing when to stop troubleshooting and rebuild is itself a skill — not every recovery path is worth extending indefinitely.
-* **Next Steps:** Extend GPO practice to software restriction and account lockout policies; add a second domain-joined client to test policy inheritance across OUs.
+## 📈 Lessons Learned
+Just because a tool says a policy "applied successfully" doesn't mean it's actually working the way you intended. Running gpresult told me the policy was technically in place, but that's not the same as proof. The real test was logging in as the actual user and watching the screen genuinely lock after the set time, seeing the behavior happen, not just reading a status that says it should.
+
+Small, quiet misconfigurations are often the most important ones to catch. I found that my DHCP server had been registered in Active Directory under an old, incorrect hostname instead of its real one, nothing was visibly broken, and most people would never notice it. But this is exactly the kind of mismatch a real security or compliance audit would flag. Catching it myself, during a rebuild, taught me more than if everything had simply worked on the first attempt.
